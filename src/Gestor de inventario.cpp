@@ -71,7 +71,7 @@ void agregar(std::vector<Producto*> &inventario) {
 			} else {
 				std::cout << "Error: numeros negativos'n";
 			}
-		} else {
+		} else 
 			std::cout << "Error: no se aceptan letra\n";
 			std::cin.clear();
 			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -133,6 +133,7 @@ void agregarStock(Producto* p) {
 		}
 
 		p->stock += masStock;
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 		std::cout << "Se gurado el producto correctamente\n";
 		break;
 	}
@@ -161,6 +162,7 @@ void quitarStock(Producto* p) {
 		}
 
 		p->stock -= menosStock;
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 		std::cout << "Se quito el producto correctamente.\n";
 		break;
 	}	
@@ -176,7 +178,7 @@ void subMenu(Producto* p) {
 	std::cin >> opcion2;
 	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	
-	while(true) {
+	while(opcion2) {
 		if(opcion2 == 1) {
 			agregarStock(p);
 			std::cout << "Stock actualizado Volviendo...\n";
@@ -244,6 +246,7 @@ void menu(std::vector<Producto*> &inventario) {
 				break;
 			default:
 				std::cout << "Error: opcion no valida\n";
+				break;
 		}
 
 	}while(opcion != 4);
