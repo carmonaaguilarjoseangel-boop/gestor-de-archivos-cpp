@@ -71,7 +71,7 @@ void agregar(std::vector<Producto*> &inventario) {
 			} else {
 				std::cout << "Error: numeros negativos'n";
 			}
-		} else 
+		} else {
 			std::cout << "Error: no se aceptan letra\n";
 			std::cin.clear();
 			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -168,13 +168,22 @@ void quitarStock(Producto* p) {
 	}	
 }
 
+void actualizarPrecio(Producto* p, double nuevoPrecio) {
+
+	if(nuevoPrecio > 0) {
+		p->precio = nuevoPrecio;
+	}	
+	
+}
+
 void subMenu(Producto* p) {
 	int opcion2;
 
 	std::cout << "====ACTUALIZAR====\n";
 	std::cout << "1. Agregar mas stock\n";
 	std::cout << "2. Quitar stock\n";
-	std::cout << "3. Volver\n";
+	std::cout << "3. Actualizar precio\n";
+	std::cout << "4. Volver\n";
 	std::cin >> opcion2;
 	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	
@@ -188,7 +197,23 @@ void subMenu(Producto* p) {
 			std::cout << "Stock retirado Volviendo...\n";
 			return;
 		} else if(opcion2 == 3) {
-			std::cout << "Volviendo al menu\n";
+			double nuevoPrecio;
+
+			while(true) {
+				std::cout << "NUevo precio del producto: ";
+				if(std::cin >> nuevoPrecio) {
+					break;
+				} else {
+					std::cout << "Error: Ingrese un número válido mayor a 0.\n";
+					std::cin.clear();
+					std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+				}
+			}
+			actualizarPrecio(p, nuevoPrecio);
+			std::cout << "Precio actualizado, volviendo...\n";
+			return;
+		} else if(opcion2 == 4) {
+			std::cout << "Volviendo al menu...";
 			return;
 		} else {
 			std::cout << "Error: opcion no valida\n";
@@ -218,6 +243,29 @@ void actualizarProducto(std::vector<Producto*> &inventario) {
 	subMenu(productoEncontrado);
 		
 }
+
+bool vender(Producto* p, int unidades) {
+	if(p == nullptr) {
+		std::cout << "Error: no hay nada en el inventario\n";
+		return false;
+	}
+
+	if(unidades <= 0) {
+		std::cout << "Error: no se puede menos de 0.\n";
+		return false;
+	}
+
+	if(unidades > p->stock) {
+		std::cout << "Error: no puede ser mayor al stock actual\n";
+		return false;
+	}
+	
+	p->stock -= unidades;
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	std::cout << "Se Vendio correctamente\n";
+	return true;
+}
+
 void menu(std::vector<Producto*> &inventario) {
 	int opcion;
 
@@ -226,7 +274,8 @@ void menu(std::vector<Producto*> &inventario) {
 		std::cout << "1.  Agregar producto\n";
 		std::cout << "2. Mostrar productos\n";
 		std::cout << "3. Actualizar un Producto\n";
-		std::cout << "4. Salir\n";
+		std::cout << "4. Vender\n";
+		std::cout << "5. Salir\n";
 		std::cout << "Elija una opcion\n";
 		std::cin >> opcion;
 		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -241,7 +290,39 @@ void menu(std::vector<Producto*> &inventario) {
 			case 3:
 				actualizarProducto(inventario);
 				break;
-			case 4:
+			case 4: {
+					std::string nombreTemporal3;
+					Producto* productoEncontrado = nullptr;
+					
+					std::cout<< "Nombre del producto: ";
+				       	std::getline(std::cin, nombreTemporal3);	
+
+					for(auto* inv : inventario) {
+						if(inv != nullptr && inv->nombre == nombreTemporal3) {
+							productoEncontrado = inv;
+							break;
+						}
+					}
+
+					if(productoEncontrado == nullptr) {
+						std::cout << "Error: no hay nada en el inventario\n";
+						break;
+					}
+
+					int unidades;
+					std::cout << "Cuantas unidades desea vender: ";
+					std::cin >> unidades;
+					std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+					
+					if(vender(productoEncontrado, unidades)) {
+						std::cout<< "venta realizada con exito\n";
+					} else {
+						std::cout << "La venta no se pudo realizar\n";
+					}
+					break;
+				}
+				break;
+			case 5:
 				std::cout << "Saliendo del sistema...\n";
 				break;
 			default:
@@ -249,7 +330,7 @@ void menu(std::vector<Producto*> &inventario) {
 				break;
 		}
 
-	}while(opcion != 4);
+	}while(opcion != 5);
 }
 int main() {
 	std::vector<Producto*> inventario;
